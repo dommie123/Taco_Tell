@@ -151,7 +151,7 @@ def update_employees() -> tuple:
     if delivery_errors == 0:
         output = jsonify({ "message": "Employees updated successfully!"}), 200
     elif delivery_errors > 0 and delivery_errors < len(employees):
-        output = jsonify({ "message": f"Failed to update {delivery_errors} employee{"s" if delivery_errors != 1 else ""}! Please check the log file for more information." }), 500
+        output = jsonify({ "message": f"Failed to update {delivery_errors} employee{'s' if delivery_errors != 1 else ''}! Please check the log file for more information." }), 500
     else:
         output = jsonify({ "message": "A critical error occurred while trying to notify employees! Please check the log file for more information." }), 500
 
@@ -160,9 +160,9 @@ def update_employees() -> tuple:
 
 def deliver_sms_message(message: str) -> tuple:
     """Kept for backward compatibility if called directly elsewhere."""
-    print(f"From: {message["from"]}\nTo: {message["to"]}\nMessage: {message["body"]}\n")
+    print(f"From: {message['from']}\nTo: {message['to']}\nMessage: {message['body']}\n")
     
-    twilio_msg = client.messages.create(from_=message["from"], to=message["to"], body=message["body"])
+    twilio_msg = client.messages.create(from_=message['from'], to=message['to'], body=message['body'])
     
     final_status_str, error_code, error_message = _poll_for_final_status(twilio_msg.sid)
     status = _resolve_status(final_status_str)
