@@ -21,7 +21,7 @@ export const Drawer = ({ className, isOpen, onClose, onItemSelect, children }) =
         }
         
         // eslint-disable-next-line
-    }, [])
+    }, [isOpen])
 
     return (
         <div 
