@@ -2,7 +2,8 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
     cmCoords: { x: 0, y: 0 },    // the current position of the context menu
-    cmOpen: false
+    cmOpen: false,
+    navDrawerOpen: false,
 }
 
 const globalSlice = createSlice({
@@ -20,13 +21,20 @@ const globalSlice = createSlice({
                 ...state,
                 cmOpen: action.payload
             }
+        }, 
+        setNavDrawerOpen: (state, action) => {
+            return {
+                ...state,
+                navDrawerOpen: action.payload
+            }
         }
     }
 })
 
 export const { 
     setCMCoords,
-    setCMOpen
+    setCMOpen, 
+    setNavDrawerOpen,
 } = globalSlice.actions;
 
 export default globalSlice.reducer;
