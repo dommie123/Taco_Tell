@@ -4,7 +4,6 @@ const initialState = {
     cmCoords: { x: 0, y: 0 },    // the current position of the context menu
     cmOpen: false,
     navDrawerOpen: false,
-    headerTitle: "Oops!",
 }
 
 const globalSlice = createSlice({
@@ -28,12 +27,6 @@ const globalSlice = createSlice({
                 ...state,
                 navDrawerOpen: action.payload
             }
-        },
-        setHeaderTitle: (state, action) => {
-            return {
-                ...state,
-                headerTitle: action.payload
-            }
         }
     }
 })
@@ -42,7 +35,6 @@ export const {
     setCMCoords,
     setCMOpen, 
     setNavDrawerOpen,
-    setHeaderTitle
 } = globalSlice.actions;
 
 export default globalSlice.reducer;

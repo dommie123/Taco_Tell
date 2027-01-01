@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { setNavDrawerOpen } from '../../slices/globalSlice';
-import { setHeaderTitle } from '../../slices/globalSlice';
+// import { setHeaderTitle } from '../../slices/globalSlice';
 
 import { Drawer } from '../../components/common';
 
@@ -12,7 +12,7 @@ import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 
 export const NavDrawer = () => {
     const navigate = useNavigate();
-    const location = useLocation();
+    // const location = useLocation();
     const dispatch = useDispatch();
     const open = useSelector(state => state.global.navDrawerOpen);
 
@@ -20,21 +20,21 @@ export const NavDrawer = () => {
 		dispatch(setNavDrawerOpen(false));
 	}
 
-    const determineHeaderTitleFromLocation = () => {
-		switch (window.location.pathname) {
-			case "/":
-				return "Dashboard";
-			case "/add_employee":
-				return "Add New Employee";
-			default:
-				return "Oops!";
-		}
-	}
+    // const determineHeaderTitleFromLocation = () => {
+	// 	switch (window.location.pathname) {
+	// 		case "/":
+	// 			return "Dashboard";
+	// 		case "/add_employee":
+	// 			return "Add New Employee";
+	// 		default:
+	// 			return "Oops!";
+	// 	}
+	// }
 
-    useEffect(() => {
-        dispatch(setHeaderTitle(determineHeaderTitleFromLocation()));
-        // eslint-disable-next-line
-    }, [location.pathname])
+    // useEffect(() => {
+    //     dispatch(setHeaderTitle(determineHeaderTitleFromLocation()));
+    //     // eslint-disable-next-line
+    // }, [location.pathname])
 
     return open && (
         <Drawer
